@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कश्यप AI Assistant | Kashyap Vidyapeeth Inaruwa</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .kvi-gradient {
+      background: linear-gradient(135deg, #0b2545 0%, #133c6e 55%, #0f766e 100%);
+    }
+    .kvi-gold-border {
+      border-color: #d97706;
+    }
+    .tab-btn.active {
+      background-color: #0b2545;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(11, 37, 69, 0.25);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top School Header -->
+  <header class="kvi-gradient text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-7 h-7 text-amber-300"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight" data-i18n="schoolName">कश्यप विद्यापीठ इनरुवा</h1>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-400 text-slate-950">Est. 2070 BS</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sky-100/90" data-i18n="schoolLoc">इनरुवा-४, सुनसरी • Inaruwa-4, Sunsari | www.kvnepal.edu.np</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs">
+            <span class="text-amber-300 font-semibold" data-i18n="systemBadge">कश्यप AI Assistant</span>
+            <span class="hidden sm:inline text-sky-100"> • PG–10 Digital Hub</span>
+          </div>
+          <button id="langToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-slate-900 font-semibold text-xs hover:bg-amber-50 transition cursor-pointer">
+            <i data-lucide="languages" class="w-4 h-4 text-teal-700"></i>
+            <span id="langToggleLabel">English</span>
+          </button>
+          <button id="sheetsSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition cursor-pointer">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+            <span data-i18n="syncBtn">Sheets सिङ्क</span>
+          </button>
+          <button id="exportReportBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs transition cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span data-i18n="exportBtn">रिपोर्ट निर्यात</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Motto Strip -->
+      <div class="mt-3 pt-3 border-t border-white/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-sky-100">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-medium">
+          <span class="text-amber-300 font-semibold" data-i18n="tagline">प्रविधिमैत्री विद्यालय व्यवस्थापनको नयाँ सुरुवात</span>
+          <span class="hidden md:inline text-white/40">|</span>
+          <span data-i18n="pillars">नियमित उपस्थिति • जिम्मेवार कार्यसम्पादन • समयमै प्रतिक्रिया • सिकाइमा सुधार</span>
+        </div>
+        <div class="text-amber-200 font-medium shrink-0" data-i18n="principalBadge">
+          पुरुषोत्तम गौतम | प्रधानाध्यापक
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center gap-1.5 py-2.5 overflow-x-auto scrollbar-thin" id="navTabs">
+        <button type="button" data-tab="overview" class="tab-btn active shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span data-i18n="tabOverview">एउटै ड्यासबोर्ड</span>
+        </button>
+        <button type="button" data-tab="teachers" class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span data-i18n="tabTeachers">शिक्षक हाजिरी</span>
+        </button>
+        <button type="button" data-tab="students" class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span data-i18n="tabStudents">PG–१० विद्यार्थी उपस्थिति</span>
+        </button>
+        <button type="button" data-tab="activities" class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span data-i18n="tabActivities">दैनिक शैक्षिक क्रियाकलाप</span>
+        </button>
+        <button type="button" data-tab="profiles" class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          <i data-lucide="id-card" class="w-4 h-4"></i>
+          <span data-i18n="tabProfiles">विद्यार्थी विवरण प्रमाणीकरण</span>
+        </button>
+        <button type="button" data-tab="tasks" class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          <i data-lucide="trending-up" class="w-4 h-4"></i>
+          <span data-i18n="tabTasks">जिम्मेवारी र कार्य कोड</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- TAB 1: OVERVIEW DASHBOARD -->
+    <section id="panel-overview" class="space-y-6">
+      <!-- 5 Core Module KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="kpiGrid"></div>
+
+      <!-- Principal Oversight & Feedback Workflow Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Chart Panel -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900" data-i18n="chartTitle">कक्षा PG–१० विद्यार्थी उपस्थिति र प्रगति</h2>
+              <p class="text-xs text-slate-500" data-i18n="chartSub">प्रधानाध्यापकले ड्यासबोर्डबाट गतिविधि र प्रगति अवलोकन गर्न सक्ने व्यवस्था</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold border border-teal-200" id="overallAttendanceBadge">0%</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="overviewChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 4-Step Launch & Feedback Workflow Card -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-base font-bold text-slate-900" data-i18n="workflowTitle">प्रारम्भिक चरण र प्रतिक्रिया अनुगमन</h2>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold" data-i18n="deadlineBadge">सोमबारसम्म</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <i data-lucide="megaphone" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <div class="flex-1">
+                  <p class="font-semibold text-slate-900" data-i18n="wf1">सबै शिक्षकलाई स्वागतपत्र पठाइएको छ।</p>
+                  <p class="text-xs text-slate-600 mt-0.5" id="welcomeCountText"></p>
+                </div>
+                <button type="button" id="sendAllWelcomeBtn" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0 cursor-pointer" data-i18n="sendWelcomeBtn">ताजा गर्नुहोस्</button>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-sky-50 border border-sky-200">
+                <i data-lucide="users-round" class="w-5 h-5 text-sky-700 shrink-0 mt-0.5"></i>
+                <div class="flex-1">
+                  <p class="font-semibold text-slate-900" data-i18n="wf2">प्रारम्भिक चरणमा ५ जना शिक्षकसँग सुधारका विवरण र सुझाव माग गरिएको छ।</p>
+                  <p class="text-xs text-slate-600 mt-0.5" id="feedbackCountText"></p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 text-white">
+                <i data-lucide="calendar-clock" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                <div class="flex-1">
+                  <p class="font-semibold" data-i18n="wf3">प्रतिक्रिया दिने समयसीमाः सोमबारसम्म</p>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="wf3Sub">Deadline: Monday • Initial 5-Teacher Review Cycle</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-teal-50 border border-teal-200">
+                <i data-lucide="refresh-cw" class="w-5 h-5 text-teal-700 shrink-0 mt-0.5"></i>
+                <div class="flex-1">
+                  <p class="font-semibold text-slate-900" data-i18n="wf4">प्रतिक्रिया नआए मङ्गलबारसम्म अनिवार्य जवाफका लागि पुनः ताकेता गरिनेछ।</p>
+                  <button type="button" id="tuesdayFollowupBtn" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer">
+                    <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="tuesdayBtn">मङ्गलबार ताकेता पठाउनुहोस्</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Teacher Initial Feedback Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900" data-i18n="pilotTitle">प्रारम्भिक चरणका ५ शिक्षक — सुधार सुझाव तथा प्रतिक्रिया स्थिति</h3>
+            <p class="text-xs text-slate-500" data-i18n="pilotSub">प्रतिक्रिया स्थिति अद्यावधिक गर्न वा सुझाव हेर्न तलको बटन प्रयोग गर्नुहोस्</p>
+          </div>
+          <button type="button" id="resetDemoBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span data-i18n="resetBtn">डाटा रिसेट</span>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                <th class="py-2.5 px-3" data-i18n="colTeacher">शिक्षक / भूमिका</th>
+                <th class="py-2.5 px-3" data-i18n="colWelcome">स्वागतपत्र</th>
+                <th class="py-2.5 px-3" data-i18n="colFeedback">सोमबार प्रतिक्रिया</th>
+                <th class="py-2.5 px-3" data-i18n="colSuggestion">सुधार विवरण / सुझाव</th>
+                <th class="py-2.5 px-3 text-right" data-i18n="colAction">कार्य</th>
+              </tr>
+            </thead>
+            <tbody id="pilotFeedbackBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEACHER DAILY ATTENDANCE -->
+    <section id="panel-teachers" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900" data-i18n="tAttTitle">शिक्षकको दैनिक हाजिरी (Teacher Daily Attendance)</h2>
+            <p class="text-xs text-slate-500" id="teacherSummaryLine"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="teacherSearchInput" placeholder="शिक्षक खोज्नुहोस्..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <button type="button" id="markAllTeachersPresentBtn" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer" data-i18n="markAllPresent">सबै उपस्थित</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                <th class="py-2.5 px-3">ID</th>
+                <th class="py-2.5 px-3" data-i18n="colName">नाम</th>
+                <th class="py-2.5 px-3" data-i18n="colDept">तह / विषय</th>
+                <th class="py-2.5 px-3" data-i18n="colTime">आगमन समय</th>
+                <th class="py-2.5 px-3" data-i18n="colStatus">स्थिति</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STUDENT ATTENDANCE PG-10 -->
+    <section id="panel-students" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900" data-i18n="sAttTitle">कक्षा PG–१० का विद्यार्थीको उपस्थिति</h2>
+            <p class="text-xs text-slate-500" data-i18n="sAttSub">कक्षा छान्नुहोस् र दैनिक हाजिरी अद्यावधिक गर्नुहोस्</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="gradeSelect" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+            <button type="button" id="markGradePresentBtn" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer" data-i18n="markGradePresent">कक्षा सबै उपस्थित</button>
+          </div>
+        </div>
+        <div id="gradeStatsBar" class="grid grid-cols-3 gap-3 mb-4"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                <th class="py-2.5 px-3" data-i18n="colRoll">रोल नं.</th>
+                <th class="py-2.5 px-3" data-i18n="colStudentName">विद्यार्थीको नाम</th>
+                <th class="py-2.5 px-3" data-i18n="colGrade">कक्षा</th>
+                <th class="py-2.5 px-3" data-i18n="colStatus">उपस्थिति</th>
+              </tr>
+            </thead>
+            <tbody id="studentAttendanceBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DAILY ACADEMIC ACTIVITIES -->
+    <section id="panel-activities" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900 mb-3" data-i18n="addActTitle">नयाँ शैक्षिक क्रियाकलाप थप्नुहोस्</h2>
+          <form id="activityForm" class="space-y-3 text-xs sm:text-sm">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1" data-i18n="lblGrade">कक्षा (PG–10)</label>
+              <select id="actGrade" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1" data-i18n="lblSubject">विषय</label>
+              <input id="actSubject" type="text" required placeholder="उदा. गणित / Science" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1" data-i18n="lblTeacher">शिक्षक</label>
+              <input id="actTeacher" type="text" required placeholder="शिक्षकको नाम" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1" data-i18n="lblTopic">अध्यापन विषयवस्तु र गृहकार्य</label>
+              <textarea id="actTopic" rows="3" required placeholder="आजको पाठ र गृहकार्य विवरण..." class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer" data-i18n="btnSaveAct">क्रियाकलाप सुरक्षित गर्नुहोस्</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-base font-bold text-slate-900" data-i18n="actListTitle">दैनिक शैक्षिक क्रियाकलाप लग</h2>
+            <select id="actFilterGrade" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white"></select>
+          </div>
+          <div id="activityFeed" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STUDENT DETAILS VERIFICATION & UPDATE -->
+    <section id="panel-profiles" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900" data-i18n="profTitle">विद्यार्थी विवरण प्रमाणीकरण र अद्यावधिक</h2>
+            <p class="text-xs text-slate-500" id="profileVerifySummary"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="profileSearchInput" type="text" placeholder="नाम वा अभिभावक खोज्नुहोस्..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm" />
+            <select id="profileStatusFilter" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white">
+              <option value="all">सबै (All)</option>
+              <option value="verified">प्रमाणित (Verified)</option>
+              <option value="pending">बाँकी (Pending)</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                <th class="py-2.5 px-3" data-i18n="colStudentName">विद्यार्थी</th>
+                <th class="py-2.5 px-3" data-i18n="colGrade">कक्षा / रोल</th>
+                <th class="py-2.5 px-3" data-i18n="colGuardian">अभिभावक र सम्पर्क</th>
+                <th class="py-2.5 px-3" data-i18n="colAddress">ठेगाना</th>
+                <th class="py-2.5 px-3" data-i18n="colVerifyStatus">प्रमाणीकरण</th>
+                <th class="py-2.5 px-3 text-right" data-i18n="colAction">कार्य</th>
+              </tr>
+            </thead>
+            <tbody id="profileTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: RESPONSIBILITY, TASK CODE & PROGRESS MONITORING -->
+    <section id="panel-tasks" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900 mb-3" data-i18n="addTaskTitle">नयाँ जिम्मेवारी / कार्य कोड थप्नुहोस्</h2>
+          <form id="taskForm" class="space-y-3 text-xs sm:text-sm">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1" data-i18n="lblTaskCode">कार्य कोड (Task Code)</label>
+              <input id="taskCodeInput" type="text" required placeholder="उदा. KVI-EXM-06" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1" data-i18n="lblTaskTitle">जिम्मेवारी विवरण</label>
+              <input id="taskTitleInput" type="text" required placeholder="कार्यको विवरण..." class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1" data-i18n="lblAssignee">जिम्मेवार व्यक्ति</label>
+              <input id="taskOwnerInput" type="text" required placeholder="शिक्षक / कर्मचारी नाम" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1" data-i18n="lblDeadline">समयसीमा</label>
+              <input id="taskDeadlineInput" type="text" required placeholder="उदा. सोमबार / मङ्गलबार" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold cursor-pointer" data-i18n="btnAddTask">कार्य कोड थप्नुहोस्</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900 mb-4" data-i18n="taskListTitle">जिम्मेवारी, कार्य कोड र प्रगति अनुगमन</h2>
+          <div id="taskListContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Quote -->
+  <footer class="bg-slate-900 text-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <p class="italic text-amber-300 font-medium text-center sm:text-left" data-i18n="footerQuote">
+        “प्रविधिसँगै जिम्मेवारी बढाऔँ, सहकार्यबाट कश्यप विद्यापीठ सुधारौँ।”
+      </p>
+      <p class="text-slate-400" data-i18n="footerMeta">कश्यप विद्यापीठ इनरुवा • इनरुवा-४, सुनसरी • kvnepal@gmail.com</p>
+    </div>
+  </footer>
+
+  <!-- Edit Student Profile / Feedback Modal -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="modalTitle" class="text-base font-bold text-slate-900">Edit</h3>
+        <button type="button" id="closeModalBtn" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700"></div>
+
+  <script>
+    const STORAGE_KEY = 'kvi_ai_assistant_state_v1';
+    const GRADES = ['PG', 'Nursery', 'LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10'];
+
+    const I18N = {
+      ne: {
+        schoolName: 'कश्यप विद्यापीठ इनरुवा',
+        schoolLoc: 'इनरुवा-४, सुनसरी • Inaruwa-4, Sunsari | www.kvnepal.edu.np',
+        systemBadge: 'कश्यप AI Assistant',
+        syncBtn: 'Sheets सिङ्क',
+        exportBtn: 'रिपोर्ट निर्यात',
+        tagline: 'प्रविधिमैत्री विद्यालय व्यवस्थापनको नयाँ सुरुवात',
+        pillars: 'नियमित उपस्थिति • जिम्मेवार कार्यसम्पादन • समयमै प्रतिक्रिया • सिकाइमा सुधार',
+        principalBadge: 'पुरुषोत्तम गौतम | प्रधानाध्यापक',
+        tabOverview: 'एउटै ड्यासबोर्ड',
+        tabTeachers: 'शिक्षक हाजिरी',
+        tabStudents: 'PG–१० विद्यार्थी उपस्थिति',
+        tabActivities: 'दैनिक शैक्षिक क्रियाकलाप',
+        tabProfiles: 'विद्यार्थी विवरण प्रमाणीकरण',
+        tabTasks: 'जिम्मेवारी र कार्य कोड',
+        chartTitle: 'कक्षा PG–१० विद्यार्थी उपस्थिति र प्रगति',
+        chartSub: 'प्रधानाध्यापकले ड्यासबोर्डबाट गतिविधि र प्रगति अवलोकन गर्न सक्ने व्यवस्था',
+        workflowTitle: 'प्रारम्भिक चरण र प्रतिक्रिया अनुगमन',
+        deadlineBadge: 'सोमबारसम्म',
+        wf1: 'सबै शिक्षकलाई स्वागतपत्र पठाइएको छ।',
+        sendWelcomeBtn: 'ताजा गर्नुहोस्',
+        wf2: 'प्रारम्भिक चरणमा ५ जना शिक्षकसँग सुधारका विवरण र सुझाव माग गरिएको छ।',
+        wf3: 'प्रतिक्रिया दिने समयसीमाः सोमबारसम्म',
+        wf3Sub: 'Deadline: Monday • Initial 5-Teacher Review Cycle',
+        wf4: 'प्रतिक्रिया नआए मङ्गलबारसम्म अनिवार्य जवाफका लागि पुनः ताकेता गरिनेछ।',
+        tuesdayBtn: 'मङ्गलबार ताकेता पठाउनुहोस्',
+        pilotTitle: 'प्रारम्भिक चरणका ५ शिक्षक — सुधार सुझाव तथा प्रतिक्रिया स्थिति',
+        pilotSub: 'प्रतिक्रिया स्थिति अद्यावधिक गर्न वा सुझाव हेर्न तलको बटन प्रयोग गर्नुहोस्',
+        resetBtn: 'डाटा रिसेट',
+        colTeacher: 'शिक्षक / भूमिका',
+        colWelcome: 'स्वागतपत्र',
+        colFeedback: 'सोमबार प्रतिक्रिया',
+        colSuggestion: 'सुधार विवरण / सुझाव',
+        colAction: 'कार्य',
+        tAttTitle: 'शिक्षकको दैनिक हाजिरी (Teacher Daily Attendance)',
+        markAllPresent: 'सबै उपस्थित',
+        colName: 'नाम',
+        colDept: 'तह / विषय',
+        colTime: 'आगमन समय',
+        colStatus: 'स्थिति',
+        sAttTitle: 'कक्षा PG–१० का विद्यार्थीको उपस्थिति',
+        sAttSub: 'कक्षा छान्नुहोस् र दैनिक हाजिरी अद्यावधिक गर्नुहोस्',
+        markGradePresent: 'कक्षा सबै उपस्थित',
+        colRoll: 'रोल नं.',
+        colStudentName: 'विद्यार्थीको नाम',
+        colGrade: 'कक्षा',
+        addActTitle: 'नयाँ शैक्षिक क्रियाकलाप थप्नुहोस्',
+        lblGrade: 'कक्षा (PG–10)',
+        lblSubject: 'विषय',
+        lblTeacher: 'शिक्षक',
+        lblTopic: 'अध्यापन विषयवस्तु र गृहकार्य',
+        btnSaveAct: 'क्रियाकलाप सुरक्षित गर्नुहोस्',
+        actListTitle: 'दैनिक शैक्षिक क्रियाकलाप लग',
+        profTitle: 'विद्यार्थी विवरण प्रमाणीकरण र अद्यावधिक',
+        colGuardian: 'अभिभावक र सम्पर्क',
+        colAddress: 'ठेगाना',
+        colVerifyStatus: 'प्रमाणीकरण',
+        addTaskTitle: 'नयाँ जिम्मेवारी / कार्य कोड थप्नुहोस्',
+        lblTaskCode: 'कार्य कोड (Task Code)',
+        lblTaskTitle: 'जिम्मेवारी विवरण',
+        lblAssignee: 'जिम्मेवार व्यक्ति',
+        lblDeadline: 'समयसीमा',
+        btnAddTask: 'कार्य कोड थप्नुहोस्',
+        taskListTitle: 'जिम्मेवारी, कार्य कोड र प्रगति अनुगमन',
+        footerQuote: '“प्रविधिसँगै जिम्मेवारी बढाऔँ, सहकार्यबाट कश्यप विद्यापीठ सुधारौँ।”',
+        footerMeta: 'कश्यप विद्यापीठ इनरुवा • इनरुवा-४, सुनसरी • kvnepal@gmail.com'
+      },
+      en: {
+        schoolName: 'Kashyap Vidyapeeth Inaruwa',
+        schoolLoc: 'Inaruwa-4, Sunsari • Nepal | www.kvnepal.edu.np',
+        systemBadge: 'Kashyap AI Assistant',
+        syncBtn: 'Sheets Sync',
+        exportBtn: 'Export Report',
+        tagline: 'A New Beginning in Tech-Friendly School Management',
+        pillars: 'Regular Attendance • Responsible Execution • Timely Feedback • Learning Improvement',
+        principalBadge: 'Purushottam Gautam | Principal',
+        tabOverview: 'Unified Dashboard',
+        tabTeachers: 'Teacher Attendance',
+        tabStudents: 'PG–10 Student Attendance',
+        tabActivities: 'Daily Academic Activities',
+        tabProfiles: 'Student Verification',
+        tabTasks: 'Tasks & Codes',
+        chartTitle: 'Grades PG–10 Attendance & Progress',
+        chartSub: 'Principal dashboard for monitoring school-wide activities and progress',
+        workflowTitle: 'Initial Phase & Feedback Tracking',
+        deadlineBadge: 'By Monday',
+        wf1: 'Welcome letters have been sent to all teachers.',
+        sendWelcomeBtn: 'Refresh',
+        wf2: 'Improvement details & suggestions requested from 5 initial-phase teachers.',
+        wf3: 'Feedback Deadline: Until Monday',
+        wf3Sub: 'Deadline: Monday • Initial 5-Teacher Review Cycle',
+        wf4: 'If no reply is received, mandatory follow-up will be sent by Tuesday.',
+        tuesdayBtn: 'Send Tuesday Follow-Up',
+        pilotTitle: 'Initial Phase 5 Teachers — Feedback & Improvement Status',
+        pilotSub: 'Update response status or review submitted improvement suggestions',
+        resetBtn: 'Reset Data',
+        colTeacher: 'Teacher / Role',
+        colWelcome: 'Welcome Letter',
+        colFeedback: 'Monday Feedback',
+        colSuggestion: 'Improvement Suggestion',
+        colAction: 'Action',
+        tAttTitle: 'Teacher Daily Attendance',
+        markAllPresent: 'Mark All Present',
+        colName: 'Name',
+        colDept: 'Level / Subject',
+        colTime: 'Check-In',
+        colStatus: 'Status',
+        sAttTitle: 'Student Attendance (PG to Class 10)',
+        sAttSub: 'Select a grade to view and update daily student attendance',
+        markGradePresent: 'Mark Grade Present',
+        colRoll: 'Roll No.',
+        colStudentName: 'Student Name',
+        colGrade: 'Grade',
+        addActTitle: 'Log Daily Academic Activity',
+        lblGrade: 'Grade (PG–10)',
+        lblSubject: 'Subject',
+        lblTeacher: 'Teacher',
+        lblTopic: 'Lesson Topic & Homework',
+        btnSaveAct: 'Save Activity Log',
+        actListTitle: 'Daily Academic Activity Feed',
+        profTitle: 'Student Details Verification & Update',
+        colGuardian: 'Guardian & Contact',
+        colAddress: 'Address',
+        colVerifyStatus: 'Verification',
+        addTaskTitle: 'Assign Responsibility & Task Code',
+        lblTaskCode: 'Task Code',
+        lblTaskTitle: 'Responsibility / Task',
+        lblAssignee: 'Assigned To',
+        lblDeadline: 'Deadline',
+        btnAddTask: 'Add Task Code',
+        taskListTitle: 'Responsibility, Task Code & Progress Monitoring',
+        footerQuote: '“Let us grow responsibility with technology, and improve Kashyap Vidyapeeth through collaboration.”',
+        footerMeta: 'Kashyap Vidyapeeth Inaruwa • Inaruwa-4, Sunsari • kvnepal@gmail.com'
+      }
+    };
+
+    function createInitialState() {
+      const students = [];
+      const firstNames = ['Aarav', 'Sita', 'Rohan', 'Prisha', 'Bikash', 'Ananya', 'Nabin', 'Kriti', 'Suman', 'Diya'];
+      const lastNames = ['Mehta', 'Koirala', 'Yadav', 'Gautam', 'Thapa', 'Chaudhary', 'Pokharel', 'Sah'];
+      let idCounter = 1;
+      GRADES.forEach((grade, gIdx) => {
+        for (let r = 1; r <= 6; r++) {
+          const fn = firstNames[(gIdx + r) % firstNames.length];
+          const ln = lastNames[(gIdx * 2 + r) % lastNames.length];
+          students.push({
+            id: 'STU-' + String(idCounter).padStart(3, '0'),
+            roll: r,
+            name: `${fn} ${ln}`,
+            grade,
+            attendance: (r + gIdx) % 9 === 0 ? 'absent' : 'present',
+            guardian: `${ln} Family`,
+            phone: `98420${String(10000 + idCounter * 37).slice(0, 5)}`,
+            address: `Inaruwa-${((gIdx + r) % 9) + 1}, Sunsari`,
+            verified: (idCounter % 4 !== 0)
+          });
+          idCounter++;
+        }
+      });
+
+      return {
+        lang: 'ne',
+        activeTab: 'overview',
+        selectedGrade: 'Class 6',
+        welcomeSentTotal: 32,
+        totalTeachersCount: 32,
+        pilotTeachers: [
+          { id: 'P1', name: 'रमेश अधिकारी (Ramesh Adhikari)', role: 'Secondary Math (6–10)', welcomeSent: true, feedbackStatus: 'submitted', followedUp: false, suggestion: 'दैनिक गृहकार्य जाँच र दोस्रो चौमासिक तयारीका लागि साप्ताहिक अभ्यास सेट।' },
+          { id: 'P2', name: 'सविता निरौला (Sabita Niraula)', role: 'English & Class 8 Incharge', welcomeSent: true, feedbackStatus: 'submitted', followedUp: false, suggestion: 'WhatsApp कक्षा लगलाई सिधै ड्यासबोर्डमा जोड्ने र अभिभावक सूचना पठाउने।' },
+          { id: 'P3', name: 'दिपक चौधरी (Dipak Chaudhary)', role: 'Science (6–10)', welcomeSent: true, feedbackStatus: 'pending', followedUp: false, suggestion: 'प्रयोगशाला र परियोजना कार्यको प्रगति ट्र्याकिङ थप्नुपर्ने।' },
+          { id: 'P4', name: 'अनिता पोखरेल (Anita Pokharel)', role: 'Pre-Primary (PG–UKG)', welcomeSent: true, feedbackStatus: 'submitted', followedUp: false, suggestion: 'PG देखि UKG सम्मका साना नानीहरूको फोटो सहितको दैनिक गतिविधि लग।' },
+          { id: 'P5', name: 'प्रकाश यादव (Prakash Yadav)', role: 'Nepali & Social (4–8)', welcomeSent: true, feedbackStatus: 'pending', followedUp: false, suggestion: 'प्रतिक्रिया सोमबारसम्म पेश गर्ने तयारीमा।' }
+        ],
+        teachers: [
+          { id: 'KVI-T01', name: 'रमेश अधिकारी', dept: 'Mathematics (6–10)', time: '09:15 AM', status: 'present' },
+          { id: 'KVI-T02', name: 'सविता निरौला', dept: 'English (5–10)', time: '09:20 AM', status: 'present' },
+          { id: 'KVI-T03', name: 'दिपक चौधरी', dept: 'Science (6–10)', time: '09:38 AM', status: 'late' },
+          { id: 'KVI-T04', name: 'अनिता पोखरेल', dept: 'Pre-Primary (PG–UKG)', time: '09:10 AM', status: 'present' },
+          { id: 'KVI-T05', name: 'प्रकाश यादव', dept: 'Nepali / Social (4–8)', time: '09:22 AM', status: 'present' },
+          { id: 'KVI-T06', name: 'मीना श्रेष्ठ', dept: 'Computer Science (3–10)', time: '09:18 AM', status: 'present' },
+          { id: 'KVI-T07', name: 'हरि कोइराला', dept: 'Account / Opt. Math', time: '—', status: 'leave' },
+          { id: 'KVI-T08', name: 'कमला भट्टराई', dept: 'Primary (1–3)', time: '09:25 AM', status: 'present' }
+        ],
+        students,
+        activities: [
+          { id: 'ACT-1', grade: 'Class 8', subject: 'English', teacher: 'सविता निरौला', topic: 'Second Terminal Assessment writing practice & paragraph structure. HW: Essay on Inaruwa.', date: 'Today' },
+          { id: 'ACT-2', grade: 'Class 10', subject: 'Mathematics', teacher: 'रमेश अधिकारी', topic: 'Trigonometry height & distance problems solved in class. HW: Exercise 12.2 Q1–Q6.', date: 'Today' },
+          { id: 'ACT-3', grade: 'PG', subject: 'Activity & Rhymes', teacher: 'अनिता पोखरेल', topic: 'Alphabet tracing, color sorting & group rhyme session completed.', date: 'Today' },
+          { id: 'ACT-4', grade: 'Class 6', subject: 'Science', teacher: 'दिपक चौधरी', topic: 'Measurement & SI Units demonstration; lab notebook check.', date: 'Today' }
+        ],
+        tasks: [
+          { code: 'KVI-ADM-01', title: 'सबै ३२ शिक्षकलाई स्वागतपत्र वितरण र प्रणाली परिचय', owner: 'Principal Office', deadline: 'Completed', progress: 100 },
+          { code: 'KVI-FDB-02', title: 'प्रारम्भिक चरणका ५ शिक्षकबाट सुधार सुझाव सङ्कलन', owner: '5 Pilot Teachers', deadline: 'Monday (सोमबार)', progress: 60 },
+          { code: 'KVI-EXM-03', title: 'दोस्रो चौमासिक मूल्याङ्कन–२०८३ प्रश्नपत्र तयारी (PG–10)', owner: 'Exam Committee', deadline: 'Next Week', progress: 75 },
+          { code: 'KVI-PTM-04', title: 'First Term PTM नतिजा विश्लेषण र अभिभावक समन्वय', owner: 'Class Teachers (6–10)', deadline: '2026-12-05', progress: 90 },
+          { code: 'KVI-ENR-05', title: '२०८४ भर्ना लक्ष्य (३५० विद्यार्थी) तथा विद्यार्थी विवरण प्रमाणीकरण', owner: 'Admin & IT Desk', deadline: 'Ongoing', progress: 68 }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let overviewChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return createInitialState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 2800);
+    }
+
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('langToggleLabel').textContent = state.lang === 'ne' ? 'English' : 'नेपाली';
+    }
+
+    function renderKPIs() {
+      const presentTeachers = state.teachers.filter(t => t.status === 'present' || t.status === 'late').length;
+      const presentStudents = state.students.filter(s => s.attendance === 'present').length;
+      const verifiedStudents = state.students.filter(s => s.verified).length;
+      const avgTaskProgress = state.tasks.length
+        ? Math.round(state.tasks.reduce((acc, t) => acc + t.progress, 0) / state.tasks.length)
+        : 0;
+
+      const cards = [
+        {
+          icon: 'clipboard-check',
+          color: 'text-teal-700 bg-teal-50 border-teal-200',
+          title: state.lang === 'ne' ? 'शिक्षकको दैनिक हाजिरी' : 'Teacher Attendance',
+          value: `${presentTeachers}/${state.teachers.length}`,
+          sub: state.lang === 'ne' ? 'दैनिक उपस्थित शिक्षक' : 'Checked-in today',
+          tab: 'teachers'
+        },
+        {
+          icon: 'users',
+          color: 'text-sky-700 bg-sky-50 border-sky-200',
+          title: state.lang === 'ne' ? 'PG–१० विद्यार्थी उपस्थिति' : 'PG–10 Attendance',
+          value: `${Math.round((presentStudents / state.students.length) * 100)}%`,
+          sub: `${presentStudents}/${state.students.length} ${state.lang === 'ne' ? 'उपस्थित' : 'present'}`,
+          tab: 'students'
+        },
+        {
+          icon: 'book-open-check',
+          color: 'text-indigo-700 bg-indigo-50 border-indigo-200',
+          title: state.lang === 'ne' ? 'दैनिक शैक्षिक क्रियाकलाप' : 'Daily Activities',
+          value: `${state.activities.length}`,
+          sub: state.lang === 'ne' ? 'आज दर्ता भएका लग' : 'Logged today',
+          tab: 'activities'
+        },
+        {
+          icon: 'id-card',
+          color: 'text-amber-700 bg-amber-50 border-amber-200',
+          title: state.lang === 'ne' ? 'विद्यार्थी विवरण प्रमाणीकरण' : 'Profile Verification',
+          value: `${verifiedStudents}/${state.students.length}`,
+          sub: state.lang === 'ne' ? 'प्रमाणित विवरण' : 'Verified records',
+          tab: 'profiles'
+        },
+        {
+          icon: 'trending-up',
+          color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+          title: state.lang === 'ne' ? 'कार्य कोड र प्रगति' : 'Task Code Progress',
+          value: `${avgTaskProgress}%`,
+          sub: `${state.tasks.length} ${state.lang === 'ne' ? 'सक्रिय कार्य कोड' : 'active codes'}`,
+          tab: 'tasks'
+        }
+      ];
+
+      const grid = document.getElementById('kpiGrid');
+      grid.innerHTML = cards.map(c => `
+        <button type="button" data-jump="${c.tab}" class="text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md hover:border-teal-400 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-10 h-10 rounded-xl border ${c.color} flex items-center justify-center">
+              <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xl font-extrabold text-slate-900">${c.value}</span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-800">${c.title}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">${c.sub}</p>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-jump')));
+      });
+    }
+
+    function renderOverviewChart() {
+      const ctx = document.getElementById('overviewChart').getContext('2d');
+      const gradePcts = GRADES.map(g => {
+        const list = state.students.filter(s => s.grade === g);
+        const pres = list.filter(s => s.attendance === 'present').length;
+        return list.length ? Math.round((pres / list.length) * 100) : 0;
+      });
+      const totalPres = state.students.filter(s => s.attendance === 'present').length;
+      const totalPct = Math.round((totalPres / state.students.length) * 100);
+      document.getElementById('overallAttendanceBadge').textContent = `${totalPct}% ${state.lang === 'ne' ? 'कुल उपस्थिति' : 'Overall'}`;
+
+      if (overviewChartInstance) overviewChartInstance.destroy();
+      overviewChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: GRADES,
+          datasets: [{
+            label: state.lang === 'ne' ? 'उपस्थिति (%)' : 'Attendance (%)',
+            data: gradePcts,
+            backgroundColor: gradePcts.map(v => v >= 85 ? '#0f766e' : '#d97706'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 100 }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    function renderPilotFeedback() {
+      const submittedCount = state.pilotTeachers.filter(p => p.feedbackStatus === 'submitted').length;
+      document.getElementById('welcomeCountText').textContent =
+        state.lang === 'ne'
+          ? `${state.welcomeSentTotal}/${state.totalTeachersCount} शिक्षकलाई स्वागतपत्र पठाइयो`
+          : `${state.welcomeSentTotal}/${state.totalTeachersCount} teachers received welcome letters`;
+      document.getElementById('feedbackCountText').textContent =
+        state.lang === 'ne'
+          ? `प्राप्त प्रतिक्रिया: ${submittedCount}/5 • बाँकी: ${5 - submittedCount}`
+          : `Received: ${submittedCount}/5 • Pending: ${5 - submittedCount}`;
+
+      const tbody = document.getElementById('pilotFeedbackBody');
+      tbody.innerHTML = state.pilotTeachers.map(p => {
+        const statusBadge = p.feedbackStatus === 'submitted'
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">${state.lang === 'ne' ? 'प्राप्त (Submitted)' : 'Submitted'}</span>`
+          : p.followedUp
+            ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">${state.lang === 'ne' ? 'मङ्गलबार ताकेता पठाइयो' : 'Tuesday Follow-Up Sent'}</span>`
+            : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">${state.lang === 'ne' ? 'बाँकी (सोमबार)' : 'Pending (Mon)'}</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3">
+              <p class="font-semibold text-slate-900">${p.name}</p>
+              <p class="text-[11px] text-slate-500">${p.role}</p>
+            </td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-semibold">${state.lang === 'ne' ? 'पठाइयो' : 'Sent'}</span>
+            </td>
+            <td class="py-2.5 px-3">${statusBadge}</td>
+            <td class="py-2.5 px-3 text-slate-700 max-w-xs">${p.suggestion}</td>
+            <td class="py-2.5 px-3 text-right">
+              <button type="button" data-edit-pilot="${p.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
+                ${state.lang === 'ne' ? 'अद्यावधिक' : 'Update'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-edit-pilot]').forEach(btn => {
+        btn.addEventListener('click', () => openPilotModal(btn.getAttribute('data-edit-pilot')));
+      });
+    }
+
+    function openPilotModal(id) {
+      const p = state.pilotTeachers.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">${state.lang === 'ne' ? 'प्रतिक्रिया स्थिति' : 'Feedback Status'}</label>
+            <select id="mPilotStatus" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
+              <option value="submitted" ${p.feedbackStatus === 'submitted' ? 'selected' : ''}>Submitted (प्राप्त)</option>
+              <option value="pending" ${p.feedbackStatus === 'pending' ? 'selected' : ''}>Pending (बाँकी)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">${state.lang === 'ne' ? 'सुधार सुझाव' : 'Improvement Suggestion'}</label>
+            <textarea id="mPilotSug" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">${p.suggestion}</textarea>
+          </div>
+          <button type="button" id="mPilotSave" class="w-full py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold cursor-pointer">
+            ${state.lang === 'ne' ? 'सुरक्षित गर्नुहोस्' : 'Save Changes'}
+          </button>
+        </div>
+      `;
+      openModal();
+      document.getElementById('mPilotSave').addEventListener('click', () => {
+        p.feedbackStatus = document.getElementById('mPilotStatus').value;
+        p.suggestion = document.getElementById('mPilotSug').value.trim() || p.suggestion;
+        if (p.feedbackStatus === 'submitted') p.followedUp = false;
+        saveState();
+        closeModal();
+        renderAll();
+        showToast(state.lang === 'ne' ? 'शिक्षक प्रतिक्रिया अद्यावधिक भयो।' : 'Teacher feedback updated.');
+      });
+    }
+
+    function renderTeachers() {
+      const q = (document.getElementById('teacherSearchInput').value || '').toLowerCase();
+      const filtered = state.teachers.filter(t => t.name.toLowerCase().includes(q) || t.dept.toLowerCase().includes(q));
+      const presentCount = state.teachers.filter(t => t.status === 'present' || t.status === 'late').length;
+      document.getElementById('teacherSummaryLine').textContent =
+        state.lang === 'ne'
+          ? `आज उपस्थित: ${presentCount}/${state.teachers.length} (नमुना रोस्टर — कुल ${state.totalTeachersCount} शिक्षक)`
+          : `Present today: ${presentCount}/${state.teachers.length} (Active roster of ${state.totalTeachersCount} staff)`;
+
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = filtered.map(t => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-mono text-xs text-slate-500">${t.id}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${t.name}</td>
+          <td class="py-2.5 px-3 text-slate-600">${t.dept}</td>
+          <td class="py-2.5 px-3 text-slate-600">${t.time}</td>
+          <td class="py-2.5 px-3">
+            <select data-tstatus="${t.id}" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+              <option value="present" ${t.status === 'present' ? 'selected' : ''}>Present (उपस्थित)</option>
+              <option value="late" ${t.status === 'late' ? 'selected' : ''}>Late (ढिलो)</option>
+              <option value="leave" ${t.status === 'leave' ? 'selected' : ''}>Leave (बिदा)</option>
+              <option value="absent" ${t.status === 'absent' ? 'selected' : ''}>Absent (अनुपस्थित)</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-tstatus]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const t = state.teachers.find(x => x.id === sel.getAttribute('data-tstatus'));
+          if (t) {
+            t.status = sel.value;
+            t.time = (t.status === 'present' || t.status === 'late') ? (t.time === '—' ? '09:15 AM' : t.time) : '—';
+            saveState();
+            renderKPIs();
+            renderTeachers();
+            lucide.createIcons();
+          }
+        });
+      });
+    }
+
+    function renderStudentAttendance() {
+      const sel = document.getElementById('gradeSelect');
+      if (!sel.options.length) {
+        sel.innerHTML = GRADES.map(g => `<option value="${g}">${g}</option>`).join('');
+      }
+      sel.value = state.selectedGrade;
+
+      const list = state.students.filter(s => s.grade === state.selectedGrade);
+      const pCount = list.filter(s => s.attendance === 'present').length;
+      const aCount = list.filter(s => s.attendance === 'absent').length;
+      const pct = list.length ? Math.round((pCount / list.length) * 100) : 0;
+
+      document.getElementById('gradeStatsBar').innerHTML = `
+        <div class="p-3 rounded-xl bg-teal-50 border border-teal-200">
+          <p class="text-[11px] text-teal-700 font-semibold">${state.lang === 'ne' ? 'उपस्थित' : 'Present'}</p>
+          <p class="text-lg font-extrabold text-teal-900">${pCount}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+          <p class="text-[11px] text-rose-700 font-semibold">${state.lang === 'ne' ? 'अनुपस्थित' : 'Absent'}</p>
+          <p class="text-lg font-extrabold text-rose-900">${aCount}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+          <p class="text-[11px] text-slate-600 font-semibold">${state.lang === 'ne' ? 'उपस्थिति दर' : 'Rate'}</p>
+          <p class="text-lg font-extrabold text-slate-900">${pct}%</p>
+        </div>
+      `;
+
+      const tbody = document.getElementById('studentAttendanceBody');
+      tbody.innerHTML = list.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-mono text-xs">${s.roll}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${s.name}</td>
+          <td class="py-2.5 px-3 text-slate-600">${s.grade}</td>
+          <td class="py-2.5 px-3">
+            <button type="button" data-toggle-satt="${s.id}" class="px-3 py-1 rounded-full text-xs font-bold cursor-pointer ${s.attendance === 'present' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${s.attendance === 'present' ? (state.lang === 'ne' ? 'उपस्थित (Present)' : 'Present') : (state.lang === 'ne' ? 'अनुपस्थित (Absent)' : 'Absent')}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-toggle-satt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = state.students.find(x => x.id === btn.getAttribute('data-toggle-satt'));
+          if (s) {
+            s.attendance = s.attendance === 'present' ? 'absent' : 'present';
+            saveState();
+            renderStudentAttendance();
+            renderKPIs();
+            renderOverviewChart();
+            lucide.createIcons();
+          }
+        });
+      });
+    }
+
+    function renderActivities() {
+      const gSel = document.getElementById('actGrade');
+      const fSel = document.getElementById('actFilterGrade');
+      if (!gSel.options.length) {
+        gSel.innerHTML = GRADES.map(g => `<option value="${g}">${g}</option>`).join('');
+      }
+      if (!fSel.options.length) {
+        fSel.innerHTML = `<option value="all">${state.lang === 'ne' ? 'सबै कक्षा' : 'All Grades'}</option>` +
+          GRADES.map(g => `<option value="${g}">${g}</option>`).join('');
+      }
+      const filterVal = fSel.value || 'all';
+      const items = filterVal === 'all' ? state.activities : state.activities.filter(a => a.grade === filterVal);
+
+      const feed = document.getElementById('activityFeed');
+      feed.innerHTML = items.map(a => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold">${a.grade}</span>
+              <span class="font-bold text-slate-900 text-sm">${a.subject}</span>
+            </div>
+            <span class="text-[11px] text-slate-500">${a.teacher} • ${a.date}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">${a.topic}</p>
+        </div>
+      `).join('') || `<p class="text-xs text-slate-500 py-4 text-center">No activities logged for this grade yet.</p>`;
+    }
+
+    function renderProfiles() {
+      const q = (document.getElementById('profileSearchInput').value || '').toLowerCase();
+      const statusF = document.getElementById('profileStatusFilter').value;
+      const verifiedCount = state.students.filter(s => s.verified).length;
+      document.getElementById('profileVerifySummary').textContent =
+        state.lang === 'ne'
+          ? `प्रमाणित विद्यार्थी: ${verifiedCount}/${state.students.length}`
+          : `Verified profiles: ${verifiedCount}/${state.students.length}`;
+
+      const list = state.students.filter(s => {
+        const matchQ = s.name.toLowerCase().includes(q) || s.guardian.toLowerCase().includes(q) || s.grade.toLowerCase().includes(q);
+        const matchS = statusF === 'all' || (statusF === 'verified' ? s.verified : !s.verified);
+        return matchQ && matchS;
+      }).slice(0, 25);
+
+      const tbody = document.getElementById('profileTableBody');
+      tbody.innerHTML = list.map(s => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${s.name}</td>
+          <td class="py-2.5 px-3 text-slate-600">${s.grade} (Roll ${s.roll})</td>
+          <td class="py-2.5 px-3 text-slate-600">${s.guardian} • ${s.phone}</td>
+          <td class="py-2.5 px-3 text-slate-600">${s.address}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${s.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${s.verified ? (state.lang === 'ne' ? 'प्रमाणित' : 'Verified') : (state.lang === 'ne' ? 'बाँकी' : 'Pending')}
+            </span>
+          </td>
+          <td class="py-2.5 px-3 text-right">
+            <button type="button" data-edit-stu="${s.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">
+              ${state.lang === 'ne' ? 'अद्यावधिक' : 'Edit / Verify'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-edit-stu]').forEach(btn => {
+        btn.addEventListener('click', () => openStudentModal(btn.getAttribute('data-edit-stu')));
+      });
+    }
+
+    function openStudentModal(id) {
+      const s = state.students.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('modalTitle').textContent = `${s.name} (${s.grade})`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Guardian Name</label>
+            <input id="mStuGuard" type="text" value="${s.guardian}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Phone</label>
+            <input id="mStuPhone" type="text" value="${s.phone}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Address</label>
+            <input id="mStuAddr" type="text" value="${s.address}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="mStuVer" type="checkbox" ${s.verified ? 'checked' : ''} class="w-4 h-4 accent-teal-700" />
+            <span>Mark Profile as Verified (प्रमाणीकरण सम्पन्न)</span>
+          </label>
+          <button type="button" id="mStuSave" class="w-full py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold cursor-pointer">Save & Verify</button>
+        </div>
+      `;
+      openModal();
+      document.getElementById('mStuSave').addEventListener('click', () => {
+        s.guardian = document.getElementById('mStuGuard').value.trim() || s.guardian;
+        s.phone = document.getElementById('mStuPhone').value.trim() || s.phone;
+        s.address = document.getElementById('mStuAddr').value.trim() || s.address;
+        s.verified = document.getElementById('mStuVer').checked;
+        saveState();
+        closeModal();
+        renderProfiles();
+        renderKPIs();
+        lucide.createIcons();
+        showToast(state.lang === 'ne' ? 'विद्यार्थी विवरण अद्यावधिक भयो।' : 'Student details updated.');
+      });
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('taskListContainer');
+      container.innerHTML = state.tasks.map((t, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-xs font-bold">${t.code}</span>
+              <span class="font-bold text-slate-900 text-sm">${t.title}</span>
+            </div>
+            <span class="text-xs font-semibold text-teal-800">${t.progress}%</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>${t.owner} • Deadline: <strong>${t.deadline}</strong></span>
+            <input type="range" min="0" max="100" step="5" value="${t.progress}" data-task-idx="${idx}" class="w-36 accent-teal-700 cursor-pointer" />
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full bg-teal-600 transition-all" style="width:${t.progress}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-task-idx]').forEach(slider => {
+        slider.addEventListener('input', () => {
+          const i = Number(slider.getAttribute('data-task-idx'));
+          state.tasks[i].progress = Number(slider.value);
+          saveState();
+          renderTasks();
+          renderKPIs();
+          lucide.createIcons();
+        });
+      });
+    }
+
+    function openModal() {
+      const m = document.getElementById('appModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const m = document.getElementById('appModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('#navTabs .tab-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === tab;
+        btn.classList.toggle('active', isTarget);
+        if (!isTarget) {
+          btn.classList.add('text-slate-600');
+        } else {
+          btn.classList.remove('text-slate-600');
+        }
+      });
+      ['overview', 'teachers', 'students', 'activities', 'profiles', 'tasks'].forEach(name => {
+        document.getElementById('panel-' + name).classList.toggle('hidden', name !== tab);
+      });
+      if (tab === 'overview') renderOverviewChart();
+      lucide.createIcons();
+    }
+
+    function renderAll() {
+      applyTranslations();
+      renderKPIs();
+      renderOverviewChart();
+      renderPilotFeedback();
+      renderTeachers();
+      renderStudentAttendance();
+      renderActivities();
+      renderProfiles();
+      renderTasks();
+      switchTab(state.activeTab || 'overview');
+      lucide.createIcons();
+    }
+
+    // Event Listeners
+    document.querySelectorAll('#navTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'ne' ? 'en' : 'ne';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+
+    document.getElementById('sendAllWelcomeBtn').addEventListener('click', () => {
+      state.welcomeSentTotal = state.totalTeachersCount;
+      saveState();
+      renderPilotFeedback();
+      showToast(state.lang === 'ne' ? 'सबै ३२ शिक्षकको स्वागतपत्र स्थिति ताजा गरियो।' : 'Welcome letter dispatch confirmed for all 32 teachers.');
+    });
+
+    document.getElementById('tuesdayFollowupBtn').addEventListener('click', () => {
+      let count = 0;
+      state.pilotTeachers.forEach(p => {
+        if (p.feedbackStatus === 'pending') {
+          p.followedUp = true;
+          count++;
+        }
+      });
+      saveState();
+      renderPilotFeedback();
+      showToast(
+        state.lang === 'ne'
+          ? `${count} जना बाँकी शिक्षकलाई मङ्गलबारको अनिवार्य ताकेता चिन्ह लगाइयो।`
+          : `Tuesday mandatory follow-up queued for ${count} pending teacher(s).`
+      );
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state = createInitialState();
+      saveState();
+      renderAll();
+      showToast(state.lang === 'ne' ? 'प्रारम्भिक डाटा पुनःस्थापित भयो।' : 'Demo data reset.');
+    });
+
+    document.getElementById('exportReportBtn').addEventListener('click', () => {
+      const payload = {
+        school: 'Kashyap Vidyapeeth Inaruwa (Inaruwa-4, Sunsari)',
+        principal: 'Purushottam Gautam',
+        exportedAt: new Date().toISOString(),
+        teacherAttendance: state.teachers,
+        pilotFeedback: state.pilotTeachers,
+        tasks: state.tasks,
+        activitiesCount: state.activities.length
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'KVI_AI_Assistant_Report.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(state.lang === 'ne' ? 'KVI रिपोर्ट डाउनलोड भयो।' : 'KVI report exported.');
+    });
+
+    document.getElementById('teacherSearchInput').addEventListener('input', renderTeachers);
+    document.getElementById('markAllTeachersPresentBtn').addEventListener('click', () => {
+      state.teachers.forEach(t => { t.status = 'present'; if (t.time === '—') t.time = '09:15 AM'; });
+      saveState();
+      renderTeachers();
+      renderKPIs();
+      lucide.createIcons();
+      showToast(state.lang === 'ne' ? 'सबै शिक्षक उपस्थित चिन्ह लगाइयो।' : 'All teachers marked present.');
+    });
+
+    document.getElementById('gradeSelect').addEventListener('change', (e) => {
+      state.selectedGrade = e.target.value;
+      saveState();
+      renderStudentAttendance();
+      lucide.createIcons();
+    });
+
+    document.getElementById('markGradePresentBtn').addEventListener('click', () => {
+      state.students.filter(s => s.grade === state.selectedGrade).forEach(s => { s.attendance = 'present'; });
+      saveState();
+      renderStudentAttendance();
+      renderKPIs();
+      renderOverviewChart();
+      lucide.createIcons();
+      showToast(`${state.selectedGrade}: ${state.lang === 'ne' ? 'सबै उपस्थित।' : 'All marked present.'}`);
+    });
+
+    document.getElementById('activityForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.activities.unshift({
+        id: 'ACT-' + Date.now(),
+        grade: document.getElementById('actGrade').value,
+        subject: document.getElementById('actSubject').value.trim(),
+        teacher: document.getElementById('actTeacher').value.trim(),
+        topic: document.getElementById('actTopic').value.trim(),
+        date: 'Just Now'
+      });
+      e.target.reset();
+      saveState();
+      renderActivities();
+      renderKPIs();
+      lucide.createIcons();
+      showToast(state.lang === 'ne' ? 'शैक्षिक क्रियाकलाप थपियो।' : 'Academic activity logged.');
+    });
+
+    document.getElementById('actFilterGrade').addEventListener('change', renderActivities);
+    document.getElementById('profileSearchInput').addEventListener('input', renderProfiles);
+    document.getElementById('profileStatusFilter').addEventListener('change', renderProfiles);
+
+    document.getElementById('taskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.tasks.unshift({
+        code: document.getElementById('taskCodeInput').value.trim().toUpperCase(),
+        title: document.getElementById('taskTitleInput').value.trim(),
+        owner: document.getElementById('taskOwnerInput').value.trim(),
+        deadline: document.getElementById('taskDeadlineInput').value.trim(),
+        progress: 0
+      });
+      e.target.reset();
+      saveState();
+      renderTasks();
+      renderKPIs();
+      lucide.createIcons();
+      showToast(state.lang === 'ne' ? 'नयाँ कार्य कोड थपियो।' : 'New task code added.');
+    });
+
+    const API_URL_KEY = 'kvi_sheets_webapp_url_v1';
+    const APPS_SCRIPT_CODE = `function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var tabs = ['Pilot_Feedback','Teacher_Attendance','Student_Attendance','Academic_Activities','Student_Profiles','Task_Codes'];
+  var out = {};
+  tabs.forEach(function(name) {
+    var sh = ss.getSheetByName(name);
+    if (!sh) return;
+    var vals = sh.getDataRange().getValues();
+    if (vals.length < 2) { out[name] = []; return; }
+    var headers = vals[0];
+    out[name] = vals.slice(1).map(function(row) {
+      var obj = {};
+      headers.forEach(function(h, i) { obj[h] = row[i]; });
+      return obj;
+    });
+  });
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, data: out }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var payload = JSON.parse(e.postData.contents);
+  var writeTab = function(name, rows) {
+    var sh = ss.getSheetByName(name);
+    if (!sh || !rows || !rows.length) return;
+    var headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, headers.length).clearContent();
+    var values = rows.map(function(r) { return headers.map(function(h) { return r[h] !== undefined ? r[h] : ''; }); });
+    sh.getRange(2, 1, values.length, headers.length).setValues(values);
+  };
+  if (payload.Teacher_Attendance) writeTab('Teacher_Attendance', payload.Teacher_Attendance);
+  if (payload.Academic_Activities) writeTab('Academic_Activities', payload.Academic_Activities);
+  if (payload.Task_Codes) writeTab('Task_Codes', payload.Task_Codes);
+  if (payload.Pilot_Feedback) writeTab('Pilot_Feedback', payload.Pilot_Feedback);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, syncedAt: new Date().toISOString() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    function getSavedApiUrl() {
+      try { return localStorage.getItem(API_URL_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function openSheetsSyncModal() {
+      const currentUrl = getSavedApiUrl();
+      document.getElementById('modalTitle').textContent = state.lang === 'ne'
+        ? 'Google Sheets लाइभ सिङ्क (Shared Backend)'
+        : 'Google Sheets Live Sync (Shared Backend)';
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-teal-50 border border-teal-200">
+            <p class="font-semibold text-teal-900">1. Open KVI Database Sheet:</p>
+            <a href="https://docs.google.com/spreadsheets/d/1AqtfBHYVPjleLyjbBipQ-bLYqOoTQ3Ei_VAvLmgH0sU/edit" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold break-all">
+              KVI AI Assistant — School Management Database
+            </a>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-semibold text-slate-700">2. Paste in Extensions &gt; Apps Script (Code.gs):</span>
+              <button type="button" id="copyGasBtn" class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold cursor-pointer">Copy Code</button>
+            </div>
+            <pre id="gasCodePre" class="p-2.5 rounded-lg bg-slate-900 text-emerald-300 text-[11px] overflow-x-auto max-h-36">${APPS_SCRIPT_CODE.replace(/</g, '&lt;')}</pre>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">3. Deployed Web App URL (https://script.google.com/.../exec):</label>
+            <input id="gasUrlInput" type="url" value="${currentUrl}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="pullSheetsBtn" class="py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs cursor-pointer">Pull from Sheets</button>
+            <button type="button" id="pushSheetsBtn" class="py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs cursor-pointer">Push to Sheets</button>
+          </div>
+          <p id="syncStatusMsg" class="text-xs text-slate-600"></p>
+        </div>
+      `;
+      openModal();
+
+      document.getElementById('copyGasBtn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => showToast('Apps Script code copied!')).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = APPS_SCRIPT_CODE;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Apps Script code copied!');
+        }
+      });
+
+      document.getElementById('pullSheetsBtn').addEventListener('click', async () => {
+        const url = document.getElementById('gasUrlInput').value.trim();
+        if (!url) { showToast('Please paste your Web App URL first.'); return; }
+        try { localStorage.setItem(API_URL_KEY, url); } catch (e) {}
+        const statusEl = document.getElementById('syncStatusMsg');
+        statusEl.textContent = 'Syncing from Google Sheets...';
+        try {
+          const res = await fetch(url);
+          const json = await res.json();
+          if (json && json.ok && json.data) {
+            if (Array.isArray(json.data.Teacher_Attendance) && json.data.Teacher_Attendance.length) {
+              state.teachers = json.data.Teacher_Attendance.map(r => ({
+                id: r.Teacher_ID, name: r.Name, dept: r.Department_Grade, time: r.Check_In_Time, status: String(r.Status || 'present').toLowerCase()
+              }));
+            }
+            if (Array.isArray(json.data.Task_Codes) && json.data.Task_Codes.length) {
+              state.tasks = json.data.Task_Codes.map(r => ({
+                code: r.Task_Code, title: r.Responsibility_Title, owner: r.Assigned_To, deadline: r.Deadline, progress: Number(r.Progress_Pct || 0)
+              }));
+            }
+            if (Array.isArray(json.data.Academic_Activities) && json.data.Academic_Activities.length) {
+              state.activities = json.data.Academic_Activities.map(r => ({
+                id: r.Activity_ID, grade: r.Grade, subject: r.Subject, teacher: r.Teacher, topic: r.Topic_Homework, date: r.Date
+              }));
+            }
+            saveState();
+            renderAll();
+            statusEl.textContent = 'Synced live data from Google Sheets!';
+            showToast('Live data pulled from Google Sheets.');
+          } else {
+            statusEl.textContent = 'Unexpected response from Web App URL.';
+          }
+        } catch (err) {
+          statusEl.textContent = 'Could not reach Web App URL. Verify deployment access is set to "Anyone".';
+        }
+      });
+
+      document.getElementById('pushSheetsBtn').addEventListener('click', async () => {
+        const url = document.getElementById('gasUrlInput').value.trim();
+        if (!url) { showToast('Please paste your Web App URL first.'); return; }
+        try { localStorage.setItem(API_URL_KEY, url); } catch (e) {}
+        const statusEl = document.getElementById('syncStatusMsg');
+        statusEl.textContent = 'Pushing state to Google Sheets...';
+        const today = new Date().toISOString().slice(0, 10);
+        const body = {
+          Teacher_Attendance: state.teachers.map(t => ({ Teacher_ID: t.id, Name: t.name, Department_Grade: t.dept, Check_In_Time: t.time, Status: t.status, Date: today })),
+          Academic_Activities: state.activities.map(a => ({ Activity_ID: a.id, Date: a.date, Grade: a.grade, Subject: a.subject, Teacher: a.teacher, Topic_Homework: a.topic })),
+          Task_Codes: state.tasks.map(t => ({ Task_Code: t.code, Responsibility_Title: t.title, Assigned_To: t.owner, Deadline: t.deadline, Progress_Pct: t.progress, Status: t.progress >= 100 ? 'Completed' : 'In Progress' })),
+          Pilot_Feedback: state.pilotTeachers.map(p => ({ Teacher_ID: p.id, Name: p.name, Role: p.role, Welcome_Sent: p.welcomeSent ? 'Yes' : 'No', Monday_Feedback_Status: p.feedbackStatus, Tuesday_FollowUp_Sent: p.followedUp ? 'Yes' : 'No', Improvement_Suggestion: p.suggestion, Updated_At: today }))
+        };
+        try {
+          await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) });
+          statusEl.textContent = 'Push request sent to Google Sheets!';
+          showToast('State pushed to Google Sheets.');
+        } catch (err) {
+          statusEl.textContent = 'Push failed. Check Web App URL.';
+        }
+      });
+    }
+
+    document.getElementById('sheetsSyncBtn').addEventListener('click', openSheetsSyncModal);
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
